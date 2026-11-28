@@ -167,7 +167,7 @@ final class Screens {
 	 * Where this visitor chooses a plan.
 	 *
 	 * A member who can hold a plan chooses it inside the dashboard
-	 * (/account/billing/#stg-plans, D-213); everyone else on /pricing/. The
+	 * (/account/plans/ since STG-161; was /account/billing/#stg-plans, D-213); everyone else on /pricing/. The
 	 * theme decides, since it owns the billing screen; without it, /pricing/.
 	 * The plan cards on both read the same `expired` / `unavailable` /
 	 * `slow_down` notices, so a query argument added to this URL still shows.
