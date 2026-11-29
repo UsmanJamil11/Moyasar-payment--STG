@@ -66,6 +66,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - `…06` paid but claims `live: true` (the mode-mismatch path)
  * - `…07` authorized, never captured (the "looks like success, is not" path)
  * - `…08` expired at the provider before anybody finished paying
+ * - `…09` failed at the bank's 3-D Secure check (the sandbox's "3DS: Card authentication declined.")
  */
 final class Fake_Client implements Provider {
 
@@ -227,6 +228,15 @@ final class Fake_Client implements Provider {
 
 			case 8:
 				$payload['status'] = 'expired';
+				break;
+
+			case 9:
+				$payload['status'] = 'failed';
+				$payload['source'] = array(
+					'type'               => 'creditcard',
+					'message'            => '3DS: Card authentication declined.',
+					'transaction_status' => 'declined',
+				);
 				break;
 		}
 

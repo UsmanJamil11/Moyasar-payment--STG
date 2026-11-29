@@ -164,6 +164,41 @@ final class Screens {
 	}
 
 	/**
+	 * What the result page says about a failed payment.
+	 *
+	 * A 3-D Secure check that was cancelled or failed is not the bank
+	 * refusing the card (audit PAY-01): telling that customer to check their
+	 * card limit sends them the wrong way. The provider's own message is
+	 * matched only to choose the wording; it is never printed.
+	 *
+	 * @param array<string, mixed> $row Payment row (failure_code, failure_message).
+	 * @return array{kind: string, title: string, lines: string[]}
+	 */
+	public static function declined_copy( array $row ): array {
+		$reason = (string) ( $row['failure_code'] ?? '' ) . ' ' . (string) ( $row['failure_message'] ?? '' );
+
+		if ( preg_match( '/\b3DS\b|3-?D\s*Secure|authenticat/i', $reason ) ) {
+			return array(
+				'kind'  => 'authentication',
+				'title' => __( 'The security check was not completed', 'stg-moyasar-payments' ),
+				'lines' => array(
+					__( "Your bank's security check for this payment was not completed, so the payment did not go through. You have not been charged.", 'stg-moyasar-payments' ),
+					__( "Try again and finish the check on your bank's page, for example the code it sends to your phone.", 'stg-moyasar-payments' ),
+				),
+			);
+		}
+
+		return array(
+			'kind'  => 'declined',
+			'title' => __( 'That payment was declined', 'stg-moyasar-payments' ),
+			'lines' => array(
+				__( 'Your bank did not approve the payment. You have not been charged.', 'stg-moyasar-payments' ),
+				__( 'This is usually a card limit, an expired card, or a block on online payments. Trying a different card often works.', 'stg-moyasar-payments' ),
+			),
+		);
+	}
+
+	/**
 	 * Where this visitor chooses a plan.
 	 *
 	 * A member who can hold a plan chooses it inside the dashboard

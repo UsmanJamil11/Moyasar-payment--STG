@@ -546,6 +546,9 @@
     "This plan cannot be paid for online in its currency yet. Please contact us to arrange it.": "لا يمكن دفع ثمن هذه الباقة عبر الإنترنت بعملتها بعد. يرجى التواصل معنا لترتيب ذلك.",
     "This plan cannot be paid for online in its currency yet.": "لا يمكن دفع ثمن هذه الباقة عبر الإنترنت بعملتها بعد.",
     "Take payments in %1$s (%2$s)": "قبول المدفوعات بـ%1$s (%2$s)",
-    "Saudi riyals always work. Another currency works only after Moyasar has enabled it on your merchant account (cards only), and Moyasar pays it out to your bank in riyals at its own rate. Switch this on once Moyasar has confirmed it. While it is off, a plan priced in this currency shows its price but cannot be bought online.": "الريال السعودي متاح دائمًا. أما العملات الأخرى فلا تعمل إلا بعد أن تفعّلها ميسر في حساب التاجر (للبطاقات فقط)، وتحوّلها ميسر إلى حسابك البنكي بالريال وفق سعرها الخاص. فعّل هذا الخيار بعد أن تؤكد ميسر التفعيل. وطالما بقي معطّلًا، تعرض الباقة المسعّرة بهذه العملة سعرها لكن لا يمكن شراؤها عبر الإنترنت."
+    "Saudi riyals always work. Another currency works only after Moyasar has enabled it on your merchant account (cards only), and Moyasar pays it out to your bank in riyals at its own rate. Switch this on once Moyasar has confirmed it. While it is off, a plan priced in this currency shows its price but cannot be bought online.": "الريال السعودي متاح دائمًا. أما العملات الأخرى فلا تعمل إلا بعد أن تفعّلها ميسر في حساب التاجر (للبطاقات فقط)، وتحوّلها ميسر إلى حسابك البنكي بالريال وفق سعرها الخاص. فعّل هذا الخيار بعد أن تؤكد ميسر التفعيل. وطالما بقي معطّلًا، تعرض الباقة المسعّرة بهذه العملة سعرها لكن لا يمكن شراؤها عبر الإنترنت.",
+    "The security check was not completed": "لم يكتمل التحقق الأمني",
+    "Your bank's security check for this payment was not completed, so the payment did not go through. You have not been charged.": "لم يكتمل التحقق الأمني الذي يطلبه بنكك لهذه الدفعة، لذلك لم تتم عملية الدفع. لم يُخصم منك أي مبلغ.",
+    "Try again and finish the check on your bank's page, for example the code it sends to your phone.": "حاول مرة أخرى وأكمل التحقق في صفحة بنكك، مثل إدخال الرمز الذي يرسله إلى هاتفك."
   }
 }

@@ -583,7 +583,7 @@ msgid "%s ago"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Api/Client.php:103
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:402
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:415
 msgid "That payment reference is not valid."
 msgstr ""
 
@@ -605,7 +605,7 @@ msgid "The payment provider rejected these API credentials."
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Api/Client.php:318
-#: plugins/stg-moyasar-payments/src/Api/Fake_Client.php:169
+#: plugins/stg-moyasar-payments/src/Api/Fake_Client.php:170
 msgid "The payment provider has no record of that payment."
 msgstr ""
 
@@ -692,7 +692,7 @@ msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Frontend/Pricing_Widget.php:69
 #: plugins/stg-moyasar-payments/src/Frontend/Pricing_Widget.php:83
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:28
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:31
 msgid "Plans"
 msgstr ""
 
@@ -709,28 +709,52 @@ msgid "Introduction"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Frontend/Pricing_Widget.php:84
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:29
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:32
 msgid "Everyone can post projects, browse work and send proposals for free. Paid plans buy more of it, not the right to take part."
 msgstr ""
 
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:183
+msgid "The security check was not completed"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:185
+msgid "Your bank's security check for this payment was not completed, so the payment did not go through. You have not been charged."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:186
+msgid "Try again and finish the check on your bank's page, for example the code it sends to your phone."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:193
+msgid "That payment was declined"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:195
+msgid "Your bank did not approve the payment. You have not been charged."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:196
+msgid "This is usually a card limit, an expired card, or a block on online payments. Trying a different card often works."
+msgstr ""
+
 #. translators: %s: plan name
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:506
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:564
 msgid "STG subscription — %s"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:509
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:567
 msgid "STG subscription"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:526
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:585
 msgid "Processing your payment…"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:527
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:586
 msgid "That payment could not be completed. Please check your card details and try again."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:528
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:587
 msgid "The payment form could not be loaded. Please refresh the page or contact us."
 msgstr ""
 
@@ -906,55 +930,55 @@ msgstr ""
 msgid "Not authorised."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:309
+#: plugins/stg-moyasar-payments/src/Settings.php:335
 msgid "Cards (mada, Visa, Mastercard)"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:310
+#: plugins/stg-moyasar-payments/src/Settings.php:336
 msgid "Works as soon as your API keys are entered. This is the method most customers in Saudi Arabia will use."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:313
+#: plugins/stg-moyasar-payments/src/Settings.php:339
 msgid "STC Pay"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:314
+#: plugins/stg-moyasar-payments/src/Settings.php:340
 msgid "Moyasar must enable STC Pay on your merchant account before this will work. Ask Moyasar support to confirm it is active, then switch it on here."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:317
+#: plugins/stg-moyasar-payments/src/Settings.php:343
 msgid "Apple Pay"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:318
+#: plugins/stg-moyasar-payments/src/Settings.php:344
 msgid "Needs more than a switch: an Apple developer merchant identifier, a domain-verification file served from this site, and Apple Pay enabled on your Moyasar account. Leave this off until that is arranged — on its own it renders a button that cannot complete a payment."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:321
+#: plugins/stg-moyasar-payments/src/Settings.php:347
 msgid "Samsung Pay"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:322
+#: plugins/stg-moyasar-payments/src/Settings.php:348
 msgid "Needs a Samsung Pay service identifier and Samsung Pay enabled on your Moyasar account."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:334
+#: plugins/stg-moyasar-payments/src/Settings.php:360
 msgid "mada"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:335
+#: plugins/stg-moyasar-payments/src/Settings.php:361
 msgid "Visa"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:336
+#: plugins/stg-moyasar-payments/src/Settings.php:362
 msgid "Mastercard"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:337
+#: plugins/stg-moyasar-payments/src/Settings.php:363
 msgid "American Express"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Settings.php:338
+#: plugins/stg-moyasar-payments/src/Settings.php:364
 msgid "UnionPay"
 msgstr ""
 
@@ -984,43 +1008,31 @@ msgstr ""
 msgid "This is taking longer than usual. You can safely leave this page — we will email you as soon as it is confirmed, and you will not be charged twice."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:130
-msgid "That payment was declined"
-msgstr ""
-
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:141
-msgid "Your bank did not approve the payment. You have not been charged."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:142
-msgid "This is usually a card limit, an expired card, or a block on online payments. Trying a different card often works."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:153
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:155
 msgid "This checkout has expired"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:154
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:156
 msgid "You have not been charged. Start again and it will only take a moment."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:157
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:159
 msgid "Choose a plan"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:174
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:176
 msgid "We are checking this payment"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:175
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:177
 msgid "Something about this payment needs a person to look at it, and our team has been notified. You do not need to do anything, and please do not pay again."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:176
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:178
 msgid "We will be in touch shortly. If you would like to reach us first, please get in contact and quote the reference below."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:178
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:180
 msgid "Reference:"
 msgstr ""
 
@@ -1054,7 +1066,7 @@ msgid "You have not been charged. Your plan has not changed."
 msgstr ""
 
 #: plugins/stg-moyasar-payments/templates/checkout-return.php:93
-#: plugins/stg-moyasar-payments/templates/checkout-return.php:145
+#: plugins/stg-moyasar-payments/templates/checkout-return.php:147
 msgid "Try again"
 msgstr ""
 
@@ -1084,7 +1096,7 @@ msgid "Online payment is not available at the moment. Please contact us and we w
 msgstr ""
 
 #: plugins/stg-moyasar-payments/templates/checkout.php:160
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:218
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:221
 msgid "Get in touch"
 msgstr ""
 
@@ -1124,92 +1136,92 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:111
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:114
 msgid "Talk to us"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:121
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:124
 #: plugins/stg-moyasar-payments/views/settings/general.php:104
 msgid "per year"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:122
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:125
 #: plugins/stg-moyasar-payments/views/settings/general.php:105
 msgid "per month"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:139
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:142
 msgid "Unlimited proposals each month"
 msgstr ""
 
 #. translators: %s: number of proposals
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:142
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:145
 msgid "%s proposal each month"
 msgid_plural "%s proposals each month"
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:153
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:156
 msgid "Priority support"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:168
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:171
 msgid "Your current plan"
 msgstr ""
 
 #. translators: %s: date
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:174
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:177
 msgid "Runs until %s"
 msgstr ""
 
 #. translators: %s: plan name
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:196
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:199
 msgid "Renew %s"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:202
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:205
 msgid "The new period starts when this one ends. You lose no days."
 msgstr ""
 
 #. translators: %s: date
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:208
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:211
 msgid "You can renew from %s."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:215
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:218
 msgid "Included with every account"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:221
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:224
 msgid "This plan cannot be paid for online in its currency yet."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:225
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:228
 msgid "Create an account"
 msgstr ""
 
 #. translators: %s: plan name
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:247
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:250
 msgid "Choose %s"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:262
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:265
 msgid "Online payment is not switched on yet. Get in touch and we will arrange a plan for you directly."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:56
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:59
 msgid "That checkout timed out before it was completed. You have not been charged — please choose a plan again."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:65
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:68
 msgid "We could not start that payment. Please try again, or contact us if it keeps happening."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:74
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:77
 msgid "That is a lot of checkouts in a short time. Please wait a moment and try again."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/templates/parts/plans.php:89
+#: plugins/stg-moyasar-payments/templates/parts/plans.php:92
 msgid "Recommended"
 msgstr ""
 

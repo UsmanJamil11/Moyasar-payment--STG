@@ -126,8 +126,9 @@ require STG_MOYASAR_DIR . 'templates/parts/open.php';
 
 		<?php elseif ( Status::FAILED === $stg_status ) : ?>
 
-			<div class="stg-result stg-result--error">
-				<h1><?php esc_html_e( 'That payment was declined', 'stg-moyasar-payments' ); ?></h1>
+			<?php $stg_copy = \STG\Moyasar\Frontend\Screens::declined_copy( $stg_row ); ?>
+			<div class="stg-result stg-result--error" data-stg-declined="<?php echo esc_attr( $stg_copy['kind'] ); ?>">
+				<h1><?php echo esc_html( $stg_copy['title'] ); ?></h1>
 				<?php
 				/*
 				 * The provider's own message is deliberately not printed.
@@ -135,11 +136,12 @@ require STG_MOYASAR_DIR . 'templates/parts/open.php';
 				 * It is English-only, it is written for an integrator rather
 				 * than a customer, and it sometimes names internals. It is kept
 				 * on the record for support to read; the customer gets a
-				 * translated sentence.
+				 * translated sentence, chosen by Screens::declined_copy().
 				 */
 				?>
-				<p><?php esc_html_e( 'Your bank did not approve the payment. You have not been charged.', 'stg-moyasar-payments' ); ?></p>
-				<p><?php esc_html_e( 'This is usually a card limit, an expired card, or a block on online payments. Trying a different card often works.', 'stg-moyasar-payments' ); ?></p>
+				<?php foreach ( $stg_copy['lines'] as $stg_line ) : ?>
+					<p><?php echo esc_html( $stg_line ); ?></p>
+				<?php endforeach; ?>
 				<p class="stg-result__actions">
 					<a class="stg-btn stg-btn--primary" href="<?php echo esc_url( \STG\Moyasar\Frontend\Screens::plans_url() ); ?>">
 						<?php esc_html_e( 'Try again', 'stg-moyasar-payments' ); ?>
