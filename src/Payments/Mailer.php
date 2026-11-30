@@ -104,6 +104,16 @@ final class Mailer {
 					);
 				}
 
+				$receipt = class_exists( '\STG\Core\Subscriptions\Receipt' ) ? \STG\Core\Subscriptions\Receipt::find( (string) $row['public_ref'] ) : null;
+
+				if ( $receipt ) {
+					$lines[] = sprintf(
+						/* translators: %s: receipt number, e.g. STG-R-2026-000123 */
+						__( 'Receipt number: %s', 'stg-moyasar-payments' ),
+						(string) $receipt['number']
+					);
+				}
+
 				$lines[] = sprintf(
 					/* translators: %s: short payment reference */
 					__( 'Reference: %s', 'stg-moyasar-payments' ),
@@ -112,6 +122,12 @@ final class Mailer {
 				$lines[] = '';
 				$lines[] = __( 'This was a one-off payment for one billing period. It does not renew by itself; you can buy another period from your account when this one ends.', 'stg-moyasar-payments' );
 				$lines[] = '';
+				if ( $receipt ) {
+					$lines[] = __( 'Your receipt is attached as a PDF, in English and Arabic. You can also see it, or download it again, in your account:', 'stg-moyasar-payments' );
+					$lines[] = \STG\Core\Subscriptions\Receipt::url( (string) $row['public_ref'] );
+					$lines[] = '';
+				}
+
 				$lines[] = __( 'Your plan and payment history:', 'stg-moyasar-payments' );
 				$lines[] = home_url( '/account/billing/' );
 
@@ -119,7 +135,12 @@ final class Mailer {
 			}
 		);
 
-		Mail_Queue::enqueue( (string) $user->user_email, (string) $subject, (string) $body, (int) $user->ID );
+		$id = Mail_Queue::enqueue( (string) $user->user_email, (string) $subject, (string) $body, (int) $user->ID );
+
+		// The receipt PDF is attached when this email is sent (stg-core Receipt_Pdf).
+		if ( $id > 0 && class_exists( '\STG\Core\Subscriptions\Receipt_Pdf' ) ) {
+			Mail_Queue::tag( $id, \STG\Core\Subscriptions\Receipt_Pdf::TEMPLATE_PREFIX . (string) $row['public_ref'] );
+		}
 	}
 
 	/**

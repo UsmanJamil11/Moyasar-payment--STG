@@ -135,6 +135,7 @@ final class Plugin {
 		// the gateway is enabled: switching payments off must not make last
 		// month's receipt disappear from the account screen.
 		add_filter( 'stg_core_payment_history', array( $this, 'payment_history' ), 10, 3 );
+		add_filter( 'stg_core_payment_receipt', array( $this, 'payment_receipt' ), 10, 2 );
 
 		add_action( self::RECONCILE_HOOK, array( $this, 'reconcile' ) );
 		add_action( 'init', array( $this, 'schedule' ) );
@@ -231,6 +232,49 @@ final class Plugin {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * One payment in Core's receipt shape (Subscriptions\Receipt).
+	 *
+	 * Only the method category travels: the table holds no card data at all.
+	 *
+	 * @param mixed  $payment   What another provider already found.
+	 * @param string $reference Reference.
+	 * @return mixed
+	 */
+	public function payment_receipt( $payment, $reference ) {
+		if ( is_array( $payment ) ) {
+			return $payment;
+		}
+
+		$row = Repository::find_by_reference( (string) $reference );
+
+		if ( ! $row ) {
+			return $payment;
+		}
+
+		$map = array(
+			Status::PAID     => 'paid',
+			Status::REFUNDED => 'refunded',
+		);
+
+		return array(
+			'id'              => (int) $row['id'],
+			'reference'       => (string) $row['public_ref'],
+			'user_id'         => (int) $row['user_id'],
+			'plan'            => (string) $row['plan_slug'],
+			'amount'          => (int) $row['amount'],
+			'currency'        => (string) $row['currency'],
+			'status'          => $map[ (string) $row['status'] ] ?? (string) $row['status'],
+			'paid_at'         => (string) ( $row['paid_at'] ?? '' ),
+			'refunded_at'     => (string) ( $row['refunded_at'] ?? '' ),
+			'period_days'     => (int) $row['period_days'],
+			'subscription_id' => (int) ( $row['subscription_id'] ?? 0 ),
+			'method'          => (string) ( $row['source_type'] ?? '' ),
+			'provider_id'     => (string) ( $row['provider_payment_id'] ?? '' ),
+			'test'            => ! Mode::is_live( (string) $row['mode'] ),
+		);
 	}
 
 	/**

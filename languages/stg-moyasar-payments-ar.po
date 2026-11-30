@@ -809,34 +809,43 @@ msgstr "الدفع الإلكتروني غير متاح حاليًا. يُرجى
 msgid "Active until: %s"
 msgstr "سارية حتى: %s"
 
+#. translators: %s: receipt number, e.g. STG-R-2026-000123
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:112
+msgid "Receipt number: %s"
+msgstr "رقم الإيصال: %s"
+
 #. translators: %s: short payment reference
-#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:109
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:119
 msgid "Reference: %s"
 msgstr "المرجع: %s"
 
-#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:113
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:123
 msgid "This was a one-off payment for one billing period. It does not renew by itself; you can buy another period from your account when this one ends."
 msgstr "هذه دفعة لمرة واحدة عن فترة فوترة واحدة. لا تتجدد تلقائيًا؛ يمكنك شراء فترة أخرى من حسابك عند انتهاء هذه الفترة."
 
-#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:115
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:126
+msgid "Your receipt is attached as a PDF, in English and Arabic. You can also see it, or download it again, in your account:"
+msgstr "إيصالك مرفق بهذه الرسالة كملف PDF باللغتين العربية والإنجليزية. ويمكنك أيضًا عرضه أو تنزيله مرة أخرى من حسابك:"
+
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:131
 msgid "Your plan and payment history:"
 msgstr "خطتك وسجل مدفوعاتك:"
 
 #. translators: %s: short payment reference
-#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:150
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:171
 msgid "A payment needs a person: %s"
 msgstr "دفعة تحتاج إلى مراجعة: %s"
 
-#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:155
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:176
 msgid "A payment on the site was stopped for review. Nothing has been refunded or reversed."
 msgstr "أُوقفت دفعة في الموقع للمراجعة. لم يُعَد أي مبلغ ولم تُلغَ أي عملية."
 
 #. translators: 1: amount, 2: currency code
-#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:161
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:182
 msgid "Amount: %1$s %2$s"
 msgstr "المبلغ: %1$s %2$s"
 
-#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:166
+#: plugins/stg-moyasar-payments/src/Payments/Mailer.php:187
 msgid "Open the payment:"
 msgstr "افتح الدفعة:"
 

@@ -4,6 +4,9 @@
   "@review": "Written by the development team and NOT yet reviewed by a native speaker. Open item G-03 in claude/15-known-issues.md covers that review for the whole project; these strings join it. The customer-facing strings matter most: a payment screen that reads like a machine translation costs trust at the exact moment it is least affordable.",
   "@plural-forms": "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);",
   "messages": {
+    "Receipt number: %s": "رقم الإيصال: %s",
+    "Your receipt is attached as a PDF, in English and Arabic. You can also see it, or download it again, in your account:": "إيصالك مرفق بهذه الرسالة كملف PDF باللغتين العربية والإنجليزية. ويمكنك أيضًا عرضه أو تنزيله مرة أخرى من حسابك:",
+    "Your receipt (print or save it as a PDF):": "إيصالك (اطبعه أو احفظه كملف PDF):",
     "%1$s until %2$s": "%1$s حتى %2$s",
     "%s ago": "قبل %s",
     "%s checkout has been awaiting completion for more than a day.": [
