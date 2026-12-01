@@ -10,12 +10,45 @@
  * @var array{state:string,label:string,detail:string} $status
  * @var bool                             $https
  * @var string                           $post_url
+ * @var array{code:string,webhook_id:string,mode:string,expires:int}|null $verification
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$verification = isset( $verification ) && is_array( $verification ) ? $verification : null;
 ?>
+
+<?php if ( $verification ) : ?>
+	<div class="stg-pay-section stg-pay-verification" data-stg-verification-mode="<?php echo esc_attr( $verification['mode'] ); ?>">
+		<h2><?php esc_html_e( 'Webhook verification code', 'stg-moyasar-payments' ); ?></h2>
+		<p class="stg-pay-section__intro">
+			<?php
+			echo esc_html(
+				\STG\Moyasar\Mode::is_live( $verification['mode'] )
+					? __( 'Moyasar sent this code to verify your live webhook. Enter it in the Moyasar dashboard.', 'stg-moyasar-payments' )
+					: __( 'Moyasar sent this code to verify your test webhook. Enter it in the Moyasar dashboard.', 'stg-moyasar-payments' )
+			);
+			?>
+		</p>
+		<p>
+			<label class="screen-reader-text" for="stg-webhook-code"><?php esc_html_e( 'Verification code', 'stg-moyasar-payments' ); ?></label>
+			<input type="text" id="stg-webhook-code" class="code" value="<?php echo esc_attr( $verification['code'] ); ?>" readonly onfocus="this.select()" style="font-size:1.5em;letter-spacing:.2em;inline-size:9ch">
+		</p>
+		<p class="description">
+			<?php
+			echo esc_html(
+				sprintf(
+					/* translators: %s: minutes left. */
+					__( 'Valid for about %s more minutes. A resent code replaces this one.', 'stg-moyasar-payments' ),
+					number_format_i18n( max( 1, (int) ceil( ( $verification['expires'] - time() ) / MINUTE_IN_SECONDS ) ) )
+				)
+			);
+			?>
+		</p>
+	</div>
+<?php endif; ?>
 
 <div class="stg-pay-section">
 	<h2><?php esc_html_e( 'Endpoint', 'stg-moyasar-payments' ); ?></h2>

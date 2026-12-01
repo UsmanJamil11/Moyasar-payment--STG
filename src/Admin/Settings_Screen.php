@@ -17,6 +17,7 @@ use STG\Moyasar\Payments\Status;
 use STG\Moyasar\Plugin;
 use STG\Moyasar\Settings;
 use STG\Moyasar\Support\Log;
+use STG\Moyasar\Webhook_Verification;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -317,6 +318,7 @@ final class Settings_Screen extends Screen {
 				'https'    => is_ssl(),
 				'events'   => $events,
 				'status'   => Health::webhooks(),
+				'verification' => Webhook_Verification::pending(),
 				'tab'      => 'webhooks',
 				'post_url' => admin_url( 'admin-post.php' ),
 				'removing'   => $this->removing( array( 'test_webhook_secret', 'live_webhook_secret' ) ),

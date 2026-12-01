@@ -1,9 +1,9 @@
-# Copyright (C) 2026 Serve The Galaxy
-# This file is distributed under the same licence as the Serve The Galaxy package.
+# Copyright (C) 2026 STG Moyasar Payments
+# This file is distributed under the same licence as the STG Moyasar Payments package.
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Serve The Galaxy\n"
+"Project-Id-Version: STG Moyasar Payments\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -256,12 +256,12 @@ msgid "Nothing reaches Moyasar and every payment recorded is simulated. Remove t
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:101
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:94
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:95
 msgid "API keys"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:107
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:95
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:96
 msgid "Webhooks"
 msgstr ""
 
@@ -274,7 +274,7 @@ msgid "Subscription payments through Moyasar."
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:78
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:71
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:72
 msgid "Settings"
 msgstr ""
 
@@ -284,7 +284,7 @@ msgid "Gateway"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:94
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:354
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:356
 #: plugins/stg-moyasar-payments/views/settings/general.php:184
 #: plugins/stg-moyasar-payments/views/transactions/detail.php:108
 #: plugins/stg-moyasar-payments/views/transactions/list.php:87
@@ -299,154 +299,154 @@ msgstr ""
 msgid "Not permitted"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:137
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:138
 msgid "Credentials, environment and payment behaviour."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:175
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:176
 msgid "Settings saved."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:179
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:180
 msgid "Live mode is on. Real cards will now be charged."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:183
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:184
 msgid "Test mode is on. No money will be taken."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:187
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:188
 msgid "Live mode was not switched on: either a check has not passed, or the confirmation did not match."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:191
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:192
 msgid "Connected to Moyasar successfully with the current keys."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:195
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:196
 msgid "Could not connect to Moyasar with the current keys. Check that they belong to this environment and were copied in full."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:199
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:200
 msgid "The saved value was removed. You can enter a new one now."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:203
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:204
 msgid "Nothing was removed, because the removal was not confirmed."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:207
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:208
 msgid "Nothing was removed: that value is set in wp-config.php, or was not saved here."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:211
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:212
 msgid "Moyasar rejected the secret key for this environment. Check it was copied in full, or regenerate it in your Moyasar dashboard."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:215
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:216
 msgid "There is no secret key saved for this environment, so there was nothing to test."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:219
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:220
 msgid "Moyasar could not be reached from this server. The keys were not tested; try again in a moment."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:235
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:236
 msgid "A local test double is installed, so the environment cannot be changed here. Remove the STG_MOYASAR_FAKE constant from wp-config.php to use the real provider."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:237
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:238
 msgid "The environment is fixed by the STG_MOYASAR_MODE constant in wp-config.php and cannot be changed here."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:287
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:291
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:355
-msgid "Publishable key"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:288
 #: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:292
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:356
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:357
+msgid "Publishable key"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:289
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:293
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:358
 msgid "Secret key"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:325
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:327
 #: plugins/stg-moyasar-payments/src/Credentials.php:439
 msgid "Test webhook secret"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:326
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:328
 #: plugins/stg-moyasar-payments/src/Credentials.php:442
 msgid "Live webhook secret"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:357
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:359
 msgid "Webhook secret"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:358
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:360
 msgid "Last Moyasar API call"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:359
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:361
 msgid "Last webhook received"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:360
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:362
 msgid "Plugin version"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:417
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:419
 msgid "Webhooks from Moyasar will be refused until a new secret is saved. Payments still complete through the customer’s return and the hourly check, only more slowly."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:418
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:422
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:420
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:424
 msgid "This environment is not in use, so nothing changes for customers now."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:425
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:427
 msgid "This environment is in use. Without both of its keys the checkout is not offered, so nobody can buy a plan until a new key is saved."
 msgstr ""
 
 #. translators: %d: number of payments
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:433
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:435
 msgid "%d payment is still awaiting confirmation and cannot be checked with Moyasar until a secret key is saved."
 msgid_plural "%d payments are still awaiting confirmation and cannot be checked with Moyasar until a secret key is saved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:62
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:63
 msgid "Payment settings"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:695
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:697
 msgid "The value saved before is unchanged."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:696
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:698
 msgid "Nothing is saved for this field."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:703
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:705
 msgid "This value is set in wp-config.php and was not changed here."
 msgstr ""
 
 #. translators: %s: list of credential names
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:720
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:722
 msgid "Saved: %s. Saving a key does not prove it works; use Test the connection on the Advanced tab."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:727
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:729
 msgid "Nothing was entered, so nothing changed."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:93
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:94
 msgid "General"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:96
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:97
 msgid "Advanced"
 msgstr ""
 
@@ -583,7 +583,7 @@ msgid "%s ago"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Api/Client.php:103
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:415
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:483
 msgid "That payment reference is not valid."
 msgstr ""
 
@@ -926,17 +926,18 @@ msgstr ""
 msgid "Moyasar returned a status this site does not recognise. Check the charge in the Moyasar dashboard."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:174
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:184
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:200
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:210
 msgid "Malformed request."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:203
-msgid "This endpoint is not configured."
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:237
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:295
+msgid "Not authorised."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:245
-msgid "Not authorised."
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:253
+msgid "This endpoint is not configured."
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Settings.php:335
@@ -1281,7 +1282,7 @@ msgid "Amount"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/views/overview.php:89
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:56
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:89
 #: plugins/stg-moyasar-payments/views/transactions/detail.php:94
 #: plugins/stg-moyasar-payments/views/transactions/list.php:88
 msgid "Status"
@@ -1563,52 +1564,73 @@ msgstr ""
 msgid "Not priced"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:21
-msgid "Endpoint"
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:23
-msgid "In your Moyasar dashboard, add a webhook pointing at this address. Add one for test and one for live — they are separate endpoints with separate secrets."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:27
-msgid "Webhook endpoint"
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:34
-msgid "This site is not served over HTTPS, and Moyasar will not deliver webhooks to a plain HTTP address. Payments still settle through the customer’s browser and the hourly reconciliation sweep — confirmation is just slower."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:39
-msgid "Events to select"
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:41
-msgid "Tick these in the Moyasar dashboard. Any event not listed here is acknowledged and ignored, so selecting extras does no harm."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:49
-msgid "Moyasar’s own documentation spells the failure event two different ways. Both are handled, so tick whichever one your dashboard shows."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:54
-msgid "Delivery"
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:60
-msgid "Webhooks speed confirmation up; they are not required for a payment to complete. Whatever a webhook reports, STG asks Moyasar directly what really happened before changing anything."
-msgstr ""
-
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:70
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:103
 msgid "Secrets"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:72
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:105
 msgid "The secret token you chose when creating each webhook in the Moyasar dashboard. Without it, this endpoint refuses every request."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/views/settings/webhooks.php:84
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:117
 msgid "Save secrets"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:25
+msgid "Webhook verification code"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:30
+msgid "Moyasar sent this code to verify your live webhook. Enter it in the Moyasar dashboard."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:31
+msgid "Moyasar sent this code to verify your test webhook. Enter it in the Moyasar dashboard."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:36
+msgid "Verification code"
+msgstr ""
+
+#. translators: %s: minutes left.
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:44
+msgid "Valid for about %s more minutes. A resent code replaces this one."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:54
+msgid "Endpoint"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:56
+msgid "In your Moyasar dashboard, add a webhook pointing at this address. Add one for test and one for live — they are separate endpoints with separate secrets."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:60
+msgid "Webhook endpoint"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:67
+msgid "This site is not served over HTTPS, and Moyasar will not deliver webhooks to a plain HTTP address. Payments still settle through the customer’s browser and the hourly reconciliation sweep — confirmation is just slower."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:72
+msgid "Events to select"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:74
+msgid "Tick these in the Moyasar dashboard. Any event not listed here is acknowledged and ignored, so selecting extras does no harm."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:82
+msgid "Moyasar’s own documentation spells the failure event two different ways. Both are handled, so tick whichever one your dashboard shows."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:87
+msgid "Delivery"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/views/settings/webhooks.php:93
+msgid "Webhooks speed confirmation up; they are not required for a payment to complete. Whatever a webhook reports, STG asks Moyasar directly what really happened before changing anything."
 msgstr ""
 
 #. translators: %s: number of days

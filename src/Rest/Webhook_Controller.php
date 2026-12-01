@@ -19,6 +19,7 @@ use STG\Moyasar\Payments\Settlement;
 use STG\Moyasar\Payments\Status;
 use STG\Moyasar\Settings;
 use STG\Moyasar\Support\Log;
+use STG\Moyasar\Webhook_Verification;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -82,6 +83,31 @@ final class Webhook_Controller extends Controller {
 	 * cheap to refuse.
 	 */
 	private const MAX_BYTES = 65536;
+
+	/**
+	 * The event Moyasar sends once when a webhook is created.
+	 */
+	private const VERIFICATION_EVENT = 'webhook_verification';
+
+	/**
+	 * Which saved webhook secret a token matches, test checked first.
+	 *
+	 * An empty secret never matches, even an empty token.
+	 *
+	 * @param string $supplied Token from the body.
+	 * @return string Mode, or '' when neither matches.
+	 */
+	private static function verification_mode( string $supplied ): string {
+		foreach ( array( Mode::TEST, Mode::LIVE ) as $candidate ) {
+			$configured = Credentials::webhook_secret( $candidate );
+
+			if ( '' !== $configured && hash_equals( $configured, $supplied ) ) {
+				return $candidate;
+			}
+		}
+
+		return '';
+	}
 
 	/**
 	 * Register routes.
@@ -186,8 +212,32 @@ final class Webhook_Controller extends Controller {
 			);
 		}
 
-		$mode      = Settings::mode();
+		$mode       = Settings::mode();
 		$configured = Credentials::webhook_secret( $mode );
+
+		/*
+		 * A `webhook_verification` event carries no `live` flag, and the owner
+		 * creates the live webhook while the site is still in test mode. So
+		 * this one event may match either saved secret. It only stores a code
+		 * for an administrator to read; it settles nothing.
+		 */
+		if ( self::VERIFICATION_EVENT === ( $payload['type'] ?? '' ) ) {
+			$supplied = isset( $payload['secret_token'] ) && is_scalar( $payload['secret_token'] )
+				? trim( (string) $payload['secret_token'] )
+				: '';
+
+			if ( '' !== self::verification_mode( $supplied ) ) {
+				return true;
+			}
+
+			Log::warning( 'Rejected a webhook verification event whose secret matched neither saved secret.', array( 'mode' => $mode ) );
+
+			return new WP_Error(
+				'stg_moyasar_webhook_unauthorised',
+				__( 'Not authorised.', 'stg-moyasar-payments' ),
+				array( 'status' => 401 )
+			);
+		}
 
 		/*
 		 * No secret configured means the endpoint is not ready, not that
@@ -284,6 +334,24 @@ final class Webhook_Controller extends Controller {
 		 * is lost: settlement re-fetches the payment with this site's own key,
 		 * and a sandbox payment id is unknown to the live key.
 		 */
+		if ( self::VERIFICATION_EVENT === $event ) {
+			$supplied = isset( $payload['secret_token'] ) && is_scalar( $payload['secret_token'] )
+				? trim( (string) $payload['secret_token'] )
+				: '';
+			$code     = isset( $data['verification_code'] ) && is_scalar( $data['verification_code'] ) ? (string) $data['verification_code'] : '';
+			$hook_id  = isset( $data['webhook_id'] ) && is_scalar( $data['webhook_id'] ) ? (string) $data['webhook_id'] : '';
+			$matched  = self::verification_mode( $supplied );
+
+			if ( Webhook_Verification::store( $code, $hook_id, $matched ) ) {
+				// The code itself is never logged.
+				Log::info( 'Received a webhook verification code. It is shown on the Webhooks tab for 30 minutes.', array( 'secret' => $matched ) );
+			} else {
+				Log::warning( 'A webhook verification event arrived without a valid 6-digit code.' );
+			}
+
+			return new WP_REST_Response( array( 'received' => true ), 200 );
+		}
+
 		$live_known = array_key_exists( 'live', $payload );
 
 		if ( $live_known && ! Mode::agrees_with_live_flag( $mode, $payload['live'] ) ) {
