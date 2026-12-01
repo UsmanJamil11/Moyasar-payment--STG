@@ -13,6 +13,7 @@ use STG\Core\Modules\Routing;
 use STG\Core\Support\Rate_Limiter;
 use STG\Core\Subscriptions\Plans;
 use STG\Moyasar\Credentials;
+use STG\Moyasar\Form_Integrity;
 use STG\Moyasar\Mode;
 use STG\Moyasar\Payments\Intents;
 use STG\Moyasar\Payments\Repository;
@@ -51,17 +52,6 @@ final class Screens {
 		'checkout'        => 'checkout.php',
 		'checkout-return' => 'checkout-return.php',
 	);
-
-	/**
-	 * The Moyasar payment form release loaded on checkout.
-	 *
-	 * Latest published as of 2026-09-23. Check that
-	 * `https://cdn.moyasar.com/mpf/<version>/moyasar.js` answers 200 before
-	 * changing it - unpublished versions answer 403, not 404.
-	 *
-	 * @var string
-	 */
-	private const MOYASAR_FORM_VERSION = '1.19.0';
 
 	/**
 	 * Register hooks.
@@ -427,7 +417,7 @@ final class Screens {
 	 * of staying out of PCI SAQ-D. The card details go from the customer's
 	 * browser straight to Moyasar and never touch this server, which is only
 	 * possible because Moyasar's own code collects them. The form is pinned to
-	 * one published version (`MOYASAR_FORM_VERSION`), so upgrading it is a
+	 * one published version (`Form_Integrity::VERSION`, watched daily for changes), so upgrading it is a
 	 * deliberate one-line change that gets tested, not something that happens
 	 * to the checkout on Moyasar's schedule.
 	 *
@@ -527,10 +517,8 @@ final class Screens {
 		 * "could not be loaded" fallback. The version is in the path, which is
 		 * also why no `ver` query string is added. See P13e-01.
 		 */
-		$cdn = 'https://cdn.moyasar.com/mpf/' . self::MOYASAR_FORM_VERSION . '/';
-
-		wp_enqueue_style( 'moyasar', $cdn . 'moyasar.css', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The version is in the path.
-		wp_enqueue_script( 'moyasar', $cdn . 'moyasar.js', array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The version is in the path.
+		wp_enqueue_style( 'moyasar', Form_Integrity::url( 'css' ), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The version is in the path.
+		wp_enqueue_script( 'moyasar', Form_Integrity::url( 'js' ), array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The version is in the path.
 
 		/*
 		 * Ours must run after theirs, or `Moyasar.init` is not defined yet.

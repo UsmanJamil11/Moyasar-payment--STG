@@ -44,6 +44,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Reconciler {
 
 	/**
+	 * Days after a checkout lapsed that an inconclusive search keeps it open
+	 * before it is flagged for a person.
+	 */
+	private const INCONCLUSIVE_DAYS = 7;
+
+	/**
 	 * Run one sweep.
 	 *
 	 * @return array{expired: int, recovered: int}
@@ -97,6 +103,27 @@ final class Reconciler {
 				}
 
 				$found = self::ask( $provider, $row );
+
+				// The search ran but could not rule a payment out: keep this
+				// checkout open and carry on with the others. A week after it
+				// lapsed it goes to a person instead (flagged), so such rows
+				// cannot pile up and crowd newer ones out of the sweep (code
+				// review, 1 Dec 2026).
+				if ( self::inconclusive( $found ) ) {
+					$lapsed = strtotime( (string) $row['expires_at'] . ' UTC' );
+
+					if ( $lapsed && $lapsed < time() - self::INCONCLUSIVE_DAYS * DAY_IN_SECONDS ) {
+						if ( Repository::transition( $id, Status::PENDING, Status::FLAGGED, array( 'flag_reason' => 'search_inconclusive' ) ) ) {
+							do_action( 'stg_moyasar_payment_flagged', $id, 'search_inconclusive' );
+						}
+
+						continue;
+					}
+
+					Log::warning( 'A stale checkout was left open: the provider search could not rule out a payment.', array( 'ref' => (string) $row['public_ref'] ) );
+
+					continue;
+				}
 
 				if ( is_wp_error( $found ) ) {
 					$reachable = false;
@@ -178,6 +205,12 @@ final class Reconciler {
 		foreach ( Repository::unreconciled() as $row ) {
 			$found = self::ask( $provider, $row );
 
+			// Not marked as asked: the stale pass may ask again, and the
+			// pages it needs are already in memory.
+			if ( self::inconclusive( $found ) ) {
+				continue;
+			}
+
 			if ( is_wp_error( $found ) ) {
 				// The provider is unreachable. Stop rather than hammering it;
 				// the next sweep will pick these up.
@@ -213,5 +246,16 @@ final class Reconciler {
 		}
 
 		return $recovered;
+	}
+
+	/**
+	 * Whether a search answered "could not tell" rather than failing to reach
+	 * the provider (security review, 1 Dec 2026). Never "nothing was paid".
+	 *
+	 * @param mixed $found What ask() returned.
+	 * @return bool
+	 */
+	private static function inconclusive( $found ): bool {
+		return is_wp_error( $found ) && 'stg_moyasar_search_inconclusive' === $found->get_error_code();
 	}
 }

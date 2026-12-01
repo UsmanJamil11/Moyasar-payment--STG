@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 namespace STG\Moyasar\Rest;
 
 use STG\Core\Rest\Controller;
-use STG\Core\Support\Rate_Limiter;
 use STG\Core\Support\Response;
 use STG\Moyasar\Credentials;
 use STG\Moyasar\Mode;
@@ -179,36 +178,38 @@ final class Webhook_Controller extends Controller {
 	 */
 	public function verify_token( WP_REST_Request $request ): bool|WP_Error {
 		/*
-		 * Rate limit first, and generously.
+		 * Only refused requests count against the rate limit (security review,
+		 * 1 Dec 2026).
 		 *
-		 * Generous because Moyasar's own retry behaviour is bursty and locking
-		 * out a legitimate retry is worse than absorbing a few junk requests.
-		 * Present because this endpoint is unauthenticated until the token is
-		 * checked, and an attacker who cannot guess the token can still try.
+		 * The limit used to be checked first, for every request. The identity
+		 * is the connecting address, and behind a CDN that is the edge, shared
+		 * with Moyasar's own deliveries - so anybody could spend the budget
+		 * with junk and have Moyasar's genuine, correctly signed events answered
+		 * 429. Now a request with the right secret is never limited, and a
+		 * guesser still meets the same 120-per-5-minutes wall. Checking the
+		 * body first costs little: it is capped at MAX_BYTES before decoding.
 		 */
-		$limited = $this->rate_limit( 'moyasar.webhook', 120, 5 * MINUTE_IN_SECONDS );
-
-		if ( is_wp_error( $limited ) ) {
-			return $limited;
-		}
-
 		$body = (string) $request->get_body();
 
 		if ( '' === $body || strlen( $body ) > self::MAX_BYTES ) {
-			return new WP_Error(
-				'stg_moyasar_bad_request',
-				__( 'Malformed request.', 'stg-moyasar-payments' ),
-				array( 'status' => 400 )
+			return $this->refused(
+				new WP_Error(
+					'stg_moyasar_bad_request',
+					__( 'Malformed request.', 'stg-moyasar-payments' ),
+					array( 'status' => 400 )
+				)
 			);
 		}
 
 		$payload = json_decode( $body, true );
 
 		if ( ! is_array( $payload ) ) {
-			return new WP_Error(
-				'stg_moyasar_bad_request',
-				__( 'Malformed request.', 'stg-moyasar-payments' ),
-				array( 'status' => 400 )
+			return $this->refused(
+				new WP_Error(
+					'stg_moyasar_bad_request',
+					__( 'Malformed request.', 'stg-moyasar-payments' ),
+					array( 'status' => 400 )
+				)
 			);
 		}
 
@@ -232,10 +233,12 @@ final class Webhook_Controller extends Controller {
 
 			Log::warning( 'Rejected a webhook verification event whose secret matched neither saved secret.', array( 'mode' => $mode ) );
 
-			return new WP_Error(
-				'stg_moyasar_webhook_unauthorised',
-				__( 'Not authorised.', 'stg-moyasar-payments' ),
-				array( 'status' => 401 )
+			return $this->refused(
+				new WP_Error(
+					'stg_moyasar_webhook_unauthorised',
+					__( 'Not authorised.', 'stg-moyasar-payments' ),
+					array( 'status' => 401 )
+				)
 			);
 		}
 
@@ -248,10 +251,12 @@ final class Webhook_Controller extends Controller {
 		if ( '' === $configured ) {
 			Log::warning( 'A webhook arrived but no webhook secret is configured for this mode.', array( 'mode' => $mode ) );
 
-			return new WP_Error(
-				'stg_moyasar_webhook_unconfigured',
-				__( 'This endpoint is not configured.', 'stg-moyasar-payments' ),
-				array( 'status' => 503 )
+			return $this->refused(
+				new WP_Error(
+					'stg_moyasar_webhook_unconfigured',
+					__( 'This endpoint is not configured.', 'stg-moyasar-payments' ),
+					array( 'status' => 503 )
+				)
 			);
 		}
 
@@ -290,14 +295,32 @@ final class Webhook_Controller extends Controller {
 				)
 			);
 
-			return new WP_Error(
-				'stg_moyasar_webhook_unauthorised',
-				__( 'Not authorised.', 'stg-moyasar-payments' ),
-				array( 'status' => 401 )
+			return $this->refused(
+				new WP_Error(
+					'stg_moyasar_webhook_unauthorised',
+					__( 'Not authorised.', 'stg-moyasar-payments' ),
+					array( 'status' => 401 )
+				)
 			);
 		}
 
 		return true;
+	}
+
+	/**
+	 * Count a refused request, and answer 429 once the caller is over budget.
+	 *
+	 * Generous (120 per 5 minutes per address) because a misconfigured but
+	 * genuine sender should see its real error for a while before being told
+	 * to slow down.
+	 *
+	 * @param WP_Error $error The refusal to return while under budget.
+	 * @return WP_Error
+	 */
+	private function refused( WP_Error $error ): WP_Error {
+		$limited = $this->rate_limit( 'moyasar.webhook', 120, 5 * MINUTE_IN_SECONDS );
+
+		return is_wp_error( $limited ) ? $limited : $error;
 	}
 
 	/**
@@ -313,6 +336,31 @@ final class Webhook_Controller extends Controller {
 		$event = isset( $payload['type'] ) && is_scalar( $payload['type'] ) ? (string) $payload['type'] : '';
 		$data  = is_array( $payload['data'] ?? null ) ? $payload['data'] : array();
 		$mode  = Settings::mode();
+
+		if ( self::VERIFICATION_EVENT === $event ) {
+			$supplied = isset( $payload['secret_token'] ) && is_scalar( $payload['secret_token'] )
+				? trim( (string) $payload['secret_token'] )
+				: '';
+			$code     = isset( $data['verification_code'] ) && is_scalar( $data['verification_code'] ) ? (string) $data['verification_code'] : '';
+			$hook_id  = isset( $data['webhook_id'] ) && is_scalar( $data['webhook_id'] ) ? (string) $data['webhook_id'] : '';
+			$matched  = self::verification_mode( $supplied );
+
+			// Only this site's own mode counts as "webhooks arriving": a live
+			// webhook being verified while the site is in test mode says
+			// nothing about test events (code review, 1 Dec 2026).
+			if ( $matched === $mode ) {
+				update_option( 'stg_moyasar_last_webhook', time(), false );
+			}
+
+			if ( Webhook_Verification::store( $code, $hook_id, $matched ) ) {
+				// The code itself is never logged.
+				Log::info( 'Received a webhook verification code. It is shown on the Webhooks tab for 30 minutes.', array( 'secret' => $matched ) );
+			} else {
+				Log::warning( 'A webhook verification event arrived without a valid 6-digit code.' );
+			}
+
+			return new WP_REST_Response( array( 'received' => true ), 200 );
+		}
 
 		// Powers the "last webhook received" line on the diagnostics screen,
 		// which is the first thing to check when confirmations stop arriving.
@@ -334,24 +382,6 @@ final class Webhook_Controller extends Controller {
 		 * is lost: settlement re-fetches the payment with this site's own key,
 		 * and a sandbox payment id is unknown to the live key.
 		 */
-		if ( self::VERIFICATION_EVENT === $event ) {
-			$supplied = isset( $payload['secret_token'] ) && is_scalar( $payload['secret_token'] )
-				? trim( (string) $payload['secret_token'] )
-				: '';
-			$code     = isset( $data['verification_code'] ) && is_scalar( $data['verification_code'] ) ? (string) $data['verification_code'] : '';
-			$hook_id  = isset( $data['webhook_id'] ) && is_scalar( $data['webhook_id'] ) ? (string) $data['webhook_id'] : '';
-			$matched  = self::verification_mode( $supplied );
-
-			if ( Webhook_Verification::store( $code, $hook_id, $matched ) ) {
-				// The code itself is never logged.
-				Log::info( 'Received a webhook verification code. It is shown on the Webhooks tab for 30 minutes.', array( 'secret' => $matched ) );
-			} else {
-				Log::warning( 'A webhook verification event arrived without a valid 6-digit code.' );
-			}
-
-			return new WP_REST_Response( array( 'received' => true ), 200 );
-		}
-
 		$live_known = array_key_exists( 'live', $payload );
 
 		if ( $live_known && ! Mode::agrees_with_live_flag( $mode, $payload['live'] ) ) {

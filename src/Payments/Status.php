@@ -217,6 +217,7 @@ final class Status {
 			'unexpected_authorization'   => __( 'Moyasar holds an authorisation that was never captured, so no money has moved. Capture or void it in the Moyasar dashboard.', 'stg-moyasar-payments' ),
 			'unexpected_verification'    => __( 'Moyasar verified the card without charging it. No money has moved and no plan was granted.', 'stg-moyasar-payments' ),
 			'unknown_provider_status'    => __( 'Moyasar returned a status this site does not recognise. Check the charge in the Moyasar dashboard.', 'stg-moyasar-payments' ),
+			'search_inconclusive'        => __( 'A week after this checkout lapsed, Moyasar\'s payment list still could not rule out a payment for it, so it was not closed automatically. Look for a charge from this customer in the Moyasar dashboard, then give the plan in STG, Subscribers, or mark this dealt with.', 'stg-moyasar-payments' ),
 		);
 
 		return $known[ $reason ] ?? '';

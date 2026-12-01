@@ -199,7 +199,7 @@ final class Settings {
 	 * @return string
 	 */
 	public static function mode(): string {
-		if ( Api\Fake_Client::is_installed() ) {
+		if ( Mode::fake_installed() ) {
 			return Mode::FAKE;
 		}
 

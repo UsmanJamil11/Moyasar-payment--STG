@@ -557,6 +557,13 @@
     "Moyasar sent this code to verify your live webhook. Enter it in the Moyasar dashboard.": "أرسل ميسر هذا الرمز للتحقق من خطاف الويب المباشر. أدخله في لوحة تحكم ميسر.",
     "Moyasar sent this code to verify your test webhook. Enter it in the Moyasar dashboard.": "أرسل ميسر هذا الرمز للتحقق من خطاف الويب التجريبي. أدخله في لوحة تحكم ميسر.",
     "Verification code": "رمز التحقق",
-    "Valid for about %s more minutes. A resent code replaces this one.": "صالح لنحو %s دقيقة أخرى. أي رمز يُعاد إرساله يحل محل هذا الرمز."
+    "Valid for about %s more minutes. A resent code replaces this one.": "صالح لنحو %s دقيقة أخرى. أي رمز يُعاد إرساله يحل محل هذا الرمز.",
+    "Moyasar's payment form files (version %s) on its CDN no longer match the copy this site pinned. Moyasar may have republished them, or they may have been tampered with. Ask Moyasar before taking more payments; checkout has not been switched off.": "ملفات نموذج الدفع من ميسر (الإصدار %s) على شبكة التوزيع الخاصة بها لم تعد تطابق النسخة التي ثبّتها هذا الموقع. ربما أعادت ميسر نشرها، أو ربما عُبث بها. راجع ميسر قبل استقبال مدفوعات أخرى؛ صفحة الدفع لم تُوقَف.",
+    "The live secret key or live webhook secret is saved in the database, so a database backup or leak would expose it. Put them in wp-config.php as STG_MOYASAR_LIVE_SECRET_KEY and STG_MOYASAR_LIVE_WEBHOOK_SECRET, then remove the saved copies on the API keys and Webhooks tabs.": "المفتاح السري المباشر أو الرمز السري للخطاف المباشر محفوظ في قاعدة البيانات، فأي نسخة احتياطية منها أو تسريب لها يكشفه. ضعهما في ملف wp-config.php باسم STG_MOYASAR_LIVE_SECRET_KEY وSTG_MOYASAR_LIVE_WEBHOOK_SECRET، ثم احذف النسخ المحفوظة من تبويبي مفاتيح الواجهة البرمجية وخطافات الويب.",
+    "Open API keys": "فتح مفاتيح الواجهة البرمجية",
+    "The %1$s webhook secret is shorter than %2$d characters, so it is easier to guess. Set a long random token on the webhook in the Moyasar dashboard and paste the same token on the Webhooks tab.": "الرمز السري لخطاف %1$s أقصر من %2$d حرفًا، لذا يسهل تخمينه. عيّن رمزًا عشوائيًا طويلًا للخطاف في لوحة تحكم ميسر، والصق الرمز نفسه في تبويب خطافات الويب.",
+    "Open Webhooks": "فتح خطافات الويب",
+    "The payment could not be found in the recent payments the provider listed.": "تعذّر العثور على عملية الدفع ضمن آخر العمليات التي أدرجها مزوّد الدفع.",
+    "A week after this checkout lapsed, Moyasar's payment list still could not rule out a payment for it, so it was not closed automatically. Look for a charge from this customer in the Moyasar dashboard, then give the plan in STG, Subscribers, or mark this dealt with.": "بعد أسبوع من انتهاء صلاحية هذا الطلب، ما زالت قائمة مدفوعات ميسر لا تستبعد وجود عملية دفع له، لذلك لم يُغلق تلقائيًا. ابحث عن عملية خصم من هذا العميل في لوحة تحكم ميسر، ثم امنحه الخطة من STG ← المشتركون أو سجّلها على أنها عولجت."
   }
 }

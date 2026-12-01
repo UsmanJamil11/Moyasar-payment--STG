@@ -11,219 +11,241 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: stg-moyasar-payments\n"
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:103
-#: plugins/stg-moyasar-payments/src/Mode.php:163
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:100
+msgid "A local test double is installed. Nothing reaches Moyasar."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:108
+#: plugins/stg-moyasar-payments/src/Mode.php:176
 msgid "Live"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:104
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:109
 msgid "Real cards are being charged."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:111
-#: plugins/stg-moyasar-payments/src/Mode.php:167
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:116
+#: plugins/stg-moyasar-payments/src/Mode.php:180
 msgid "Test"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:112
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:117
 msgid "No money is being taken."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:132
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:137
 msgid "Not required"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:133
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:138
 msgid "The test double needs no keys."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:140
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:145
 msgid "Incomplete"
 msgstr ""
 
 #. translators: %s: environment name
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:143
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:148
 msgid "The %s publishable and secret keys are not both set."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:153
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:158
 #: plugins/stg-moyasar-payments/views/partials/credential-field.php:85
 msgid "Configured"
 msgstr ""
 
 #. translators: %s: human-readable time difference
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:157
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:162
 msgid "Last reached Moyasar %s ago."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:160
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:165
 msgid "Not yet used to call Moyasar."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:176
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:181
 #: plugins/stg-moyasar-payments/views/partials/credential-field.php:57
 msgid "Not configured"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:184
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:189
 msgid "Payments still settle without them, just more slowly."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:191
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:196
 msgid "Never received"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:192
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:197
 msgid "A secret is set, but no event has arrived yet."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:198
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:203
 msgid "Receiving"
 msgstr ""
 
 #. translators: %s: human-readable time difference
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:201
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:206
 msgid "Last event %s ago."
 msgstr ""
 
 #. translators: %s: number of payments
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:241
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:246
 msgid "%s payment needs attention: money moved but something did not add up, so no plan was granted automatically."
 msgid_plural "%s payments need attention: money moved but something did not add up, so no plan was granted automatically."
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:249
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:254
 msgid "Review them"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:263
+#. translators: %s: Moyasar form version, e.g. 1.19.0
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:276
+msgid "Moyasar's payment form files (version %s) on its CDN no longer match the copy this site pinned. Moyasar may have republished them, or they may have been tampered with. Ask Moyasar before taking more payments; checkout has not been switched off."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:288
+msgid "The live secret key or live webhook secret is saved in the database, so a database backup or leak would expose it. Put them in wp-config.php as STG_MOYASAR_LIVE_SECRET_KEY and STG_MOYASAR_LIVE_WEBHOOK_SECRET, then remove the saved copies on the API keys and Webhooks tabs."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:289
+msgid "Open API keys"
+msgstr ""
+
+#. translators: 1: Test or Live, 2: minimum length
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:309
+msgid "The %1$s webhook secret is shorter than %2$d characters, so it is easier to guess. Set a long random token on the webhook in the Moyasar dashboard and paste the same token on the Webhooks tab."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:313
+msgid "Open Webhooks"
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:329
 msgid "A fake payment provider is installed. Every payment recorded here is simulated and nothing reaches Moyasar."
 msgstr ""
 
 #. translators: %s: environment name
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:274
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:340
 msgid "Payments are switched on but the %s keys are missing, so the checkout cannot open."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:277
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:343
 msgid "Add keys"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:291
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:357
 msgid "No paid plan has a price yet, so nothing can be bought. Plans with no price appear on the pricing page as an invitation to get in touch."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:292
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:358
 msgid "Set prices"
 msgstr ""
 
 #. translators: %s: number of payments
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:310
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:376
 msgid "%s checkout has been awaiting completion for more than a day."
 msgid_plural "%s checkouts have been awaiting completion for more than a day."
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:318
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:384
 msgid "View them"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:359
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:425
 msgid "This site is served over HTTPS."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:360
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:426
 msgid "Moyasar will not send webhooks to a plain HTTP address, and card details must never travel over one."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:364
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:430
 msgid "This site is on a public address."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:365
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:431
 msgid "A .local, .test or IP address cannot receive webhooks from Moyasar."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:369
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:435
 msgid "WordPress reports this as a production environment."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:370
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:436
 msgid "Set WP_ENVIRONMENT_TYPE to production in wp-config.php on the live site."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:374
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:440
 msgid "Both live keys are present and correctly formatted."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:375
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:441
 msgid "Add them on the Credentials tab. They are not used until live mode is on."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:379
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:445
 msgid "A live webhook secret is set."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:380
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:446
 msgid "Create a live webhook in the Moyasar dashboard and paste its secret on the Webhooks tab."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:384
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:450
 msgid "At least one paid plan has a price."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:385
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:451
 msgid "A plan with no price cannot be bought, so live mode would have nothing to sell."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:389
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:455
 msgid "No payment has been stuck awaiting completion for more than a day."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:390
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:456
 msgid "Switching environment while payments are in flight leaves them unsettleable."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:394
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:460
 msgid "The local test double is not installed."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:395
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:461
 msgid "Remove the STG_MOYASAR_FAKE constant from wp-config.php."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:62
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:67
 msgid "Disabled"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:63
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:68
 msgid "Customers are invited to contact you instead."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:70
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:75
 msgid "Not ready"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:71
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:76
 msgid "Switched on, but this environment is missing a key."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:77
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:82
 msgid "Accepting payments"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:78
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:83
 msgid "Customers can reach the checkout."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:94
-#: plugins/stg-moyasar-payments/src/Mode.php:165
+#: plugins/stg-moyasar-payments/src/Admin/Health.php:99
+#: plugins/stg-moyasar-payments/src/Mode.php:178
 msgid "Fake"
-msgstr ""
-
-#: plugins/stg-moyasar-payments/src/Admin/Health.php:95
-msgid "A local test double is installed. Nothing reaches Moyasar."
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Menu.php:100
@@ -235,33 +257,33 @@ msgstr ""
 msgid "Payments"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Notices.php:105
+#: plugins/stg-moyasar-payments/src/Admin/Notices.php:104
 msgid "STG Payments are live."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Notices.php:114
+#: plugins/stg-moyasar-payments/src/Admin/Notices.php:113
 msgid "STG Payments are in test mode."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Notices.php:115
+#: plugins/stg-moyasar-payments/src/Admin/Notices.php:114
 msgid "Customers can reach the checkout, but no money is being taken."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Notices.php:87
+#: plugins/stg-moyasar-payments/src/Admin/Notices.php:86
 msgid "STG Payments: a fake payment provider is installed."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Notices.php:88
+#: plugins/stg-moyasar-payments/src/Admin/Notices.php:87
 msgid "Nothing reaches Moyasar and every payment recorded is simulated. Remove the STG_MOYASAR_FAKE constant from wp-config.php to use the real provider."
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:101
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:95
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:94
 msgid "API keys"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:107
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:96
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:95
 msgid "Webhooks"
 msgstr ""
 
@@ -274,7 +296,7 @@ msgid "Subscription payments through Moyasar."
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:78
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:72
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:71
 msgid "Settings"
 msgstr ""
 
@@ -284,7 +306,7 @@ msgid "Gateway"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Overview_Screen.php:94
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:356
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:355
 #: plugins/stg-moyasar-payments/views/settings/general.php:184
 #: plugins/stg-moyasar-payments/views/transactions/detail.php:108
 #: plugins/stg-moyasar-payments/views/transactions/list.php:87
@@ -299,154 +321,154 @@ msgstr ""
 msgid "Not permitted"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:138
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:137
 msgid "Credentials, environment and payment behaviour."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:176
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:175
 msgid "Settings saved."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:180
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:179
 msgid "Live mode is on. Real cards will now be charged."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:184
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:183
 msgid "Test mode is on. No money will be taken."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:188
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:187
 msgid "Live mode was not switched on: either a check has not passed, or the confirmation did not match."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:192
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:191
 msgid "Connected to Moyasar successfully with the current keys."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:196
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:195
 msgid "Could not connect to Moyasar with the current keys. Check that they belong to this environment and were copied in full."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:200
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:199
 msgid "The saved value was removed. You can enter a new one now."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:204
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:203
 msgid "Nothing was removed, because the removal was not confirmed."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:208
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:207
 msgid "Nothing was removed: that value is set in wp-config.php, or was not saved here."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:212
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:211
 msgid "Moyasar rejected the secret key for this environment. Check it was copied in full, or regenerate it in your Moyasar dashboard."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:216
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:215
 msgid "There is no secret key saved for this environment, so there was nothing to test."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:220
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:219
 msgid "Moyasar could not be reached from this server. The keys were not tested; try again in a moment."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:236
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:235
 msgid "A local test double is installed, so the environment cannot be changed here. Remove the STG_MOYASAR_FAKE constant from wp-config.php to use the real provider."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:238
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:237
 msgid "The environment is fixed by the STG_MOYASAR_MODE constant in wp-config.php and cannot be changed here."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:287
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:291
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:356
+msgid "Publishable key"
 msgstr ""
 
 #: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:288
 #: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:292
 #: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:357
-msgid "Publishable key"
-msgstr ""
-
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:289
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:293
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:358
 msgid "Secret key"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:327
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:326
 #: plugins/stg-moyasar-payments/src/Credentials.php:439
 msgid "Test webhook secret"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:328
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:327
 #: plugins/stg-moyasar-payments/src/Credentials.php:442
 msgid "Live webhook secret"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:359
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:358
 msgid "Webhook secret"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:360
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:359
 msgid "Last Moyasar API call"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:361
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:360
 msgid "Last webhook received"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:362
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:361
 msgid "Plugin version"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:419
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:418
 msgid "Webhooks from Moyasar will be refused until a new secret is saved. Payments still complete through the customer’s return and the hourly check, only more slowly."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:420
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:424
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:419
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:423
 msgid "This environment is not in use, so nothing changes for customers now."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:427
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:426
 msgid "This environment is in use. Without both of its keys the checkout is not offered, so nobody can buy a plan until a new key is saved."
 msgstr ""
 
 #. translators: %d: number of payments
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:435
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:434
 msgid "%d payment is still awaiting confirmation and cannot be checked with Moyasar until a secret key is saved."
 msgid_plural "%d payments are still awaiting confirmation and cannot be checked with Moyasar until a secret key is saved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:63
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:62
 msgid "Payment settings"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:697
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:696
 msgid "The value saved before is unchanged."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:698
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:697
 msgid "Nothing is saved for this field."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:705
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:704
 msgid "This value is set in wp-config.php and was not changed here."
 msgstr ""
 
 #. translators: %s: list of credential names
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:722
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:721
 msgid "Saved: %s. Saving a key does not prove it works; use Test the connection on the Advanced tab."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:729
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:728
 msgid "Nothing was entered, so nothing changed."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:94
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:93
 msgid "General"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:97
+#: plugins/stg-moyasar-payments/src/Admin/Settings_Screen.php:96
 msgid "Advanced"
 msgstr ""
 
@@ -582,34 +604,38 @@ msgstr ""
 msgid "%s ago"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Api/Client.php:103
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:483
+#: plugins/stg-moyasar-payments/src/Api/Client.php:116
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:513
 msgid "That payment reference is not valid."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Api/Client.php:118
-#: plugins/stg-moyasar-payments/src/Api/Client.php:344
+#: plugins/stg-moyasar-payments/src/Api/Client.php:131
+#: plugins/stg-moyasar-payments/src/Api/Client.php:467
 msgid "The payment provider returned an unexpected response."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Api/Client.php:224
+#: plugins/stg-moyasar-payments/src/Api/Client.php:216
+msgid "The payment could not be found in the recent payments the provider listed."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Api/Client.php:347
 msgid "Payments are not configured correctly."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Api/Client.php:276
+#: plugins/stg-moyasar-payments/src/Api/Client.php:399
 msgid "We could not reach the payment provider. Please try again in a moment."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Api/Client.php:310
+#: plugins/stg-moyasar-payments/src/Api/Client.php:433
 msgid "The payment provider rejected these API credentials."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Api/Client.php:318
+#: plugins/stg-moyasar-payments/src/Api/Client.php:441
 #: plugins/stg-moyasar-payments/src/Api/Fake_Client.php:170
 msgid "The payment provider has no record of that payment."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Api/Client.php:325
+#: plugins/stg-moyasar-payments/src/Api/Client.php:448
 msgid "The payment provider returned an error."
 msgstr ""
 
@@ -713,48 +739,48 @@ msgstr ""
 msgid "Everyone can post projects, browse work and send proposals for free. Paid plans buy more of it, not the right to take part."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:183
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:173
 msgid "The security check was not completed"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:185
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:175
 msgid "Your bank's security check for this payment was not completed, so the payment did not go through. You have not been charged."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:186
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:176
 msgid "Try again and finish the check on your bank's page, for example the code it sends to your phone."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:193
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:183
 msgid "That payment was declined"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:195
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:185
 msgid "Your bank did not approve the payment. You have not been charged."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:196
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:186
 msgid "This is usually a card limit, an expired card, or a block on online payments. Trying a different card often works."
 msgstr ""
 
 #. translators: %s: plan name
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:564
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:552
 msgid "STG subscription — %s"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:567
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:555
 msgid "STG subscription"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:585
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:573
 msgid "Processing your payment…"
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:586
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:574
 msgid "That payment could not be completed. Please check your card details and try again."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:587
+#: plugins/stg-moyasar-payments/src/Frontend/Screens.php:575
 msgid "The payment form could not be loaded. Please refresh the page or contact us."
 msgstr ""
 
@@ -926,17 +952,21 @@ msgstr ""
 msgid "Moyasar returned a status this site does not recognise. Check the charge in the Moyasar dashboard."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:200
+#: plugins/stg-moyasar-payments/src/Payments/Status.php:220
+msgid "A week after this checkout lapsed, Moyasar's payment list still could not rule out a payment for it, so it was not closed automatically. Look for a charge from this customer in the Moyasar dashboard, then give the plan in STG, Subscribers, or mark this dealt with."
+msgstr ""
+
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:198
 #: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:210
 msgid "Malformed request."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:237
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:295
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:239
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:301
 msgid "Not authorised."
 msgstr ""
 
-#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:253
+#: plugins/stg-moyasar-payments/src/Rest/Webhook_Controller.php:257
 msgid "This endpoint is not configured."
 msgstr ""
 

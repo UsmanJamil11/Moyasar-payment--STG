@@ -11,6 +11,7 @@ namespace STG\Moyasar\Api;
 
 use STG\Moyasar\Credentials;
 use STG\Moyasar\Mode;
+use STG\Moyasar\Payments\Status;
 use STG\Moyasar\Settings;
 use STG\Moyasar\Support\Log;
 use WP_Error;
@@ -55,11 +56,23 @@ final class Client implements Provider {
 	public const BASE = 'https://api.moyasar.com/v1';
 
 	/**
+	 * Pages of 100 the unfiltered search by reference may read.
+	 */
+	private const FALLBACK_PAGES = 5;
+
+	/**
 	 * Mode this client talks to.
 	 *
 	 * @var string
 	 */
 	private string $mode;
+
+	/**
+	 * Unfiltered List Payments pages already read in this request, by page.
+	 *
+	 * @var array<int, array<string, mixed>>
+	 */
+	private array $pages = array();
 
 	/**
 	 * Constructor.
@@ -140,22 +153,126 @@ final class Client implements Provider {
 
 		/*
 		 * Ask for this reference by its metadata, which the API reference
-		 * documents as searchable (`metadata[key]=value`). The page is still
-		 * matched locally below, so a filter the API ignored costs nothing; and
-		 * if it is refused outright, the unfiltered recent page is asked for
-		 * instead, which is what this method did before.
+		 * documents as searchable (`metadata[key]=value`).
 		 */
 		$response = $this->request( 'GET', '/payments?per=100&metadata[stg_ref]=' . rawurlencode( $reference ) );
-
-		if ( is_wp_error( $response ) && in_array( $response->get_error_code(), array( 'stg_moyasar_http_400', 'stg_moyasar_http_422' ), true ) ) {
-			$response = $this->request( 'GET', '/payments?per=100' );
-		}
+		$first    = null;
 
 		if ( is_wp_error( $response ) ) {
-			return $response;
+			if ( ! in_array( $response->get_error_code(), array( 'stg_moyasar_http_400', 'stg_moyasar_http_422' ), true ) ) {
+				return $response;
+			}
+		} else {
+			$first = self::best_match( $response, $reference );
+
+			// Only an answer that really was filtered can say "nothing here". A
+			// filter the API ignored returns the newest payments of everybody,
+			// and is searched like the unfiltered list below (code review,
+			// 1 Dec 2026).
+			if ( ( null !== $first && Status::entitles( $first->status ) ) || self::filtered( $response, $reference ) ) {
+				return $first;
+			}
 		}
 
+		/*
+		 * The filter was refused or ignored, so list recent payments instead:
+		 * several pages, not only the first (security review, 1 Dec 2026).
+		 *
+		 * A successful attempt wins wherever it is; a declined one found first
+		 * does not stop the search, because the paid retry can sit on the next
+		 * page. The end of the list is read from Moyasar's pagination `meta`
+		 * when it is there, not from the page size, which the API may choose.
+		 * Running out of pages before the end proves nothing, so that is an
+		 * error the reconciler reads as "leave this checkout open", never as
+		 * "nothing was paid". Pages are kept for the rest of this request, so a
+		 * sweep over many stale checkouts downloads them once.
+		 */
+		for ( $page = 1; $page <= self::FALLBACK_PAGES; $page++ ) {
+			if ( ! isset( $this->pages[ $page ] ) ) {
+				$listed = $this->request( 'GET', '/payments?per=100&page=' . $page );
+
+				if ( is_wp_error( $listed ) ) {
+					return $listed;
+				}
+
+				$this->pages[ $page ] = $listed;
+			}
+
+			$found = self::best_match( $this->pages[ $page ], $reference );
+
+			if ( null !== $found && Status::entitles( $found->status ) ) {
+				return $found;
+			}
+
+			$first ??= $found;
+
+			if ( ! self::has_next_page( $this->pages[ $page ] ) ) {
+				return $first;
+			}
+		}
+
+		return new WP_Error(
+			'stg_moyasar_search_inconclusive',
+			__( 'The payment could not be found in the recent payments the provider listed.', 'stg-moyasar-payments' )
+		);
+	}
+
+	/**
+	 * Whether a List Payments answer was really filtered to this reference:
+	 * every payment on it carries the reference (an empty answer counts).
+	 *
+	 * @param array<string, mixed> $response  A List Payments response.
+	 * @param string               $reference STG public reference.
+	 * @return bool
+	 */
+	private static function filtered( array $response, string $reference ): bool {
 		$payments = is_array( $response['payments'] ?? null ) ? $response['payments'] : array();
+
+		foreach ( $payments as $payment ) {
+			if ( ! is_array( $payment ) || Payment_Result::from_payload( $payment )->stg_reference() !== $reference ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Whether a List Payments page has a page after it.
+	 *
+	 * Moyasar's `meta.next_page` when present; otherwise a full page of 100
+	 * (what was asked for) is taken to mean there may be more.
+	 *
+	 * @param array<string, mixed> $response A List Payments response.
+	 * @return bool
+	 */
+	private static function has_next_page( array $response ): bool {
+		if ( is_array( $response['meta'] ?? null ) && array_key_exists( 'next_page', $response['meta'] ) ) {
+			return ! empty( $response['meta']['next_page'] );
+		}
+
+		$count = is_array( $response['payments'] ?? null ) ? count( $response['payments'] ) : 0;
+
+		return $count >= 100;
+	}
+
+	/**
+	 * The payment on a list page that carries this reference, preferring one
+	 * that succeeded.
+	 *
+	 * One checkout can hold several attempts: a declined card, then one that
+	 * went through. Taking the first match (the newest, which may be the
+	 * decline) let the sweep close a paid checkout as failed, and the payment
+	 * then came back as "paid after close" with no plan granted (security
+	 * review, 1 Dec 2026). The successful attempt wins; otherwise the newest.
+	 *
+	 * @param array<string, mixed> $response  A List Payments response.
+	 * @param string               $reference STG public reference.
+	 * @return Payment_Result|null
+	 */
+	private static function best_match( array $response, string $reference ): ?Payment_Result {
+		$payments = is_array( $response['payments'] ?? null ) ? $response['payments'] : array();
+		$first    = null;
 
 		foreach ( $payments as $payment ) {
 			if ( ! is_array( $payment ) ) {
@@ -164,12 +281,18 @@ final class Client implements Provider {
 
 			$result = Payment_Result::from_payload( $payment );
 
-			if ( $result->stg_reference() === $reference ) {
+			if ( $result->stg_reference() !== $reference ) {
+				continue;
+			}
+
+			if ( Status::entitles( $result->status ) ) {
 				return $result;
 			}
+
+			$first ??= $result;
 		}
 
-		return null;
+		return $first;
 	}
 
 	/**

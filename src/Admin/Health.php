@@ -10,8 +10,8 @@ declare( strict_types = 1 );
 namespace STG\Moyasar\Admin;
 
 use STG\Core\Subscriptions\Plans;
-use STG\Moyasar\Api\Fake_Client;
 use STG\Moyasar\Credentials;
+use STG\Moyasar\Form_Integrity;
 use STG\Moyasar\Mode;
 use STG\Moyasar\Payments\Repository;
 use STG\Moyasar\Payments\Status;
@@ -49,6 +49,11 @@ final class Health {
 	 * Option holding the last received webhook's timestamp.
 	 */
 	public const LAST_WEBHOOK = 'stg_moyasar_last_webhook';
+
+	/**
+	 * Shortest webhook secret that does not raise a warning.
+	 */
+	public const MIN_WEBHOOK_SECRET = 24;
 
 	/**
 	 * Is the gateway switched on and able to take a payment?
@@ -257,7 +262,68 @@ final class Health {
 			);
 		}
 
-		if ( Fake_Client::is_installed() ) {
+		/*
+		 * Three checks from the security review of 1 Dec 2026. Each carries an
+		 * `id` so tests and the overview can tell them apart; none of them
+		 * ever prints any part of a secret.
+		 */
+		if ( Form_Integrity::alert() ) {
+			$out[] = array(
+				'id'     => 'form_integrity',
+				'level'  => 'error',
+				'text'   => sprintf(
+					/* translators: %s: Moyasar form version, e.g. 1.19.0 */
+					__( 'Moyasar\'s payment form files (version %s) on its CDN no longer match the copy this site pinned. Moyasar may have republished them, or they may have been tampered with. Ask Moyasar before taking more payments; checkout has not been switched off.', 'stg-moyasar-payments' ),
+					Form_Integrity::VERSION
+				),
+				'action' => '',
+				'url'    => '',
+			);
+		}
+
+		if ( 'database' === Credentials::source( 'live_secret' ) || 'database' === Credentials::source( 'live_webhook_secret' ) ) {
+			$out[] = array(
+				'id'     => 'keys_in_database',
+				'level'  => 'warning',
+				'text'   => __( 'The live secret key or live webhook secret is saved in the database, so a database backup or leak would expose it. Put them in wp-config.php as STG_MOYASAR_LIVE_SECRET_KEY and STG_MOYASAR_LIVE_WEBHOOK_SECRET, then remove the saved copies on the API keys and Webhooks tabs.', 'stg-moyasar-payments' ),
+				'action' => __( 'Open API keys', 'stg-moyasar-payments' ),
+				'url'    => add_query_arg(
+					array(
+						'page' => 'stg-payments-settings',
+						'tab'  => 'credentials',
+					),
+					admin_url( 'admin.php' )
+				),
+			);
+		}
+
+		foreach ( Mode::selectable() as $secret_mode ) {
+			$secret = Credentials::webhook_secret( $secret_mode );
+
+			if ( '' !== $secret && strlen( $secret ) < self::MIN_WEBHOOK_SECRET ) {
+				$out[] = array(
+					'id'     => 'webhook_secret_short',
+					'level'  => 'warning',
+					'text'   => sprintf(
+						/* translators: 1: Test or Live, 2: minimum length */
+						__( 'The %1$s webhook secret is shorter than %2$d characters, so it is easier to guess. Set a long random token on the webhook in the Moyasar dashboard and paste the same token on the Webhooks tab.', 'stg-moyasar-payments' ),
+						Mode::label( $secret_mode ),
+						self::MIN_WEBHOOK_SECRET
+					),
+					'action' => __( 'Open Webhooks', 'stg-moyasar-payments' ),
+					'url'    => add_query_arg(
+						array(
+							'page' => 'stg-payments-settings',
+							'tab'  => 'webhooks',
+						),
+						admin_url( 'admin.php' )
+					),
+				);
+				break;
+			}
+		}
+
+		if ( Mode::fake_installed() ) {
 			$out[] = array(
 				'level'  => 'error',
 				'text'   => __( 'A fake payment provider is installed. Every payment recorded here is simulated and nothing reaches Moyasar.', 'stg-moyasar-payments' ),
@@ -390,7 +456,7 @@ final class Health {
 				'hint'  => __( 'Switching environment while payments are in flight leaves them unsettleable.', 'stg-moyasar-payments' ),
 			),
 			array(
-				'ok'    => ! Fake_Client::is_installed(),
+				'ok'    => ! Mode::fake_installed(),
 				'label' => __( 'The local test double is not installed.', 'stg-moyasar-payments' ),
 				'hint'  => __( 'Remove the STG_MOYASAR_FAKE constant from wp-config.php.', 'stg-moyasar-payments' ),
 			),

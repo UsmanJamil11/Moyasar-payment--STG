@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 namespace STG\Moyasar\Admin;
 
 use STG\Core\Subscriptions\Plans;
-use STG\Moyasar\Api\Fake_Client;
 use STG\Moyasar\Credentials;
 use STG\Moyasar\Mode;
 use STG\Moyasar\Payments\Status;
@@ -229,10 +228,10 @@ final class Settings_Screen extends Screen {
 	 * @return void
 	 */
 	private function render_general( string $mode ): void {
-		$locked = Fake_Client::is_installed() || defined( 'STG_MOYASAR_MODE' );
+		$locked = Mode::fake_installed() || defined( 'STG_MOYASAR_MODE' );
 		$reason = '';
 
-		if ( Fake_Client::is_installed() ) {
+		if ( Mode::fake_installed() ) {
 			$reason = __( 'A local test double is installed, so the environment cannot be changed here. Remove the STG_MOYASAR_FAKE constant from wp-config.php to use the real provider.', 'stg-moyasar-payments' );
 		} elseif ( defined( 'STG_MOYASAR_MODE' ) ) {
 			$reason = __( 'The environment is fixed by the STG_MOYASAR_MODE constant in wp-config.php and cannot be changed here.', 'stg-moyasar-payments' );

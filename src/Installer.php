@@ -97,6 +97,7 @@ final class Installer {
 	 */
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( Plugin::RECONCILE_HOOK );
+		wp_clear_scheduled_hook( Form_Integrity::HOOK );
 	}
 
 	/**

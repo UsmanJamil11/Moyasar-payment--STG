@@ -28,8 +28,10 @@ delete_option( 'stg_moyasar_schema_version' );
 delete_option( 'stg_moyasar_version' );
 delete_option( 'stg_moyasar_last_api_call' );
 delete_option( 'stg_moyasar_last_webhook' );
+delete_option( 'stg_moyasar_form_integrity' );
 
 wp_clear_scheduled_hook( 'stg_moyasar_reconcile' );
+wp_clear_scheduled_hook( 'stg_moyasar_form_integrity' );
 
 /*
  * The capability is left on the administrator role.

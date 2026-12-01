@@ -66,6 +66,19 @@ final class Mode {
 	}
 
 	/**
+	 * Whether the local fake client is installed.
+	 *
+	 * The one place that asks. Release zips leave `Api/Fake_Client.php` out
+	 * (security review, 1 Dec 2026), so the class may not exist at all; the
+	 * autoloader then finds nothing and this answers false.
+	 *
+	 * @return bool
+	 */
+	public static function fake_installed(): bool {
+		return class_exists( Api\Fake_Client::class ) && Api\Fake_Client::is_installed();
+	}
+
+	/**
 	 * Every mode a stored row might carry.
 	 *
 	 * @return string[]

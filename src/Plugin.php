@@ -138,6 +138,7 @@ final class Plugin {
 		add_filter( 'stg_core_payment_receipt', array( $this, 'payment_receipt' ), 10, 2 );
 
 		add_action( self::RECONCILE_HOOK, array( $this, 'reconcile' ) );
+		add_action( Form_Integrity::HOOK, array( Form_Integrity::class, 'run' ) );
 		add_action( 'init', array( $this, 'schedule' ) );
 
 		// The confirmation and the staff alert the checkout screens promise.
@@ -307,7 +308,7 @@ final class Plugin {
 			return $this->provider;
 		}
 
-		if ( Fake_Client::is_installed() ) {
+		if ( Mode::fake_installed() ) {
 			try {
 				$this->provider = new Fake_Client();
 
@@ -340,6 +341,10 @@ final class Plugin {
 	public function schedule(): void {
 		if ( ! wp_next_scheduled( self::RECONCILE_HOOK ) ) {
 			wp_schedule_event( time() + ( 10 * MINUTE_IN_SECONDS ), 'hourly', self::RECONCILE_HOOK );
+		}
+
+		if ( ! wp_next_scheduled( Form_Integrity::HOOK ) ) {
+			wp_schedule_event( time() + ( 15 * MINUTE_IN_SECONDS ), 'daily', Form_Integrity::HOOK );
 		}
 	}
 

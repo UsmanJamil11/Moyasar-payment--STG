@@ -9,7 +9,6 @@ declare( strict_types = 1 );
 
 namespace STG\Moyasar\Admin;
 
-use STG\Moyasar\Api\Fake_Client;
 use STG\Moyasar\Mode;
 use STG\Moyasar\Settings;
 
@@ -81,7 +80,7 @@ final class Notices {
 	 * @return void
 	 */
 	private function environment(): void {
-		if ( Fake_Client::is_installed() ) {
+		if ( Mode::fake_installed() ) {
 			$this->banner(
 				'error',
 				__( 'STG Payments: a fake payment provider is installed.', 'stg-moyasar-payments' ),
